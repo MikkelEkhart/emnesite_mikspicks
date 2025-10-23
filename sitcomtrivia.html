@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="sitcom_trivia">
+    <header class="header">
+        <nav class="nav-left">
+            <a href="index.html">Forside</a>
+            <a href="anbefaler.html">Anbefaler</a>
+        </nav>
+
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.webp" alt="Logo">
+            </a>
+        </div>
+
+        <nav class="nav-right">
+            <a href="sitcomtrivia.html">Sitcom Trivia</a>
+            <a href="mikspicks.html">Miks Faves</a>
+        </nav>
+        <button class="burger" id="burger">☰</button>
+    </header>
+    <h1 class="sitcomtrivia">SITCOM UNIVERSET</h1>
+    <p class="grønstreg">Sitcoms har gennem årtier fået os til at grine, føle os hjemme og følge karakterer, som næsten
+        føles som venner.
+        Fra
+        klassikere som Friends og Seinfeld til nyere hits som Brooklyn Nine-Nine og Community – genren byder på alt fra
+        tør
+        humor og akavede øjeblikke til varme relationer og skøre situationer. Her dykker vi ned i sitcom-verdenen, giver
+        dig
+        sjove fakta og viser, hvorfor sitcoms stadig er blandt de mest elskede serier i verden.</p>
+    <h2>Hvad er en sitcom egentlig?</h2>
+    <p>En sitcom (kort for situationskomedie) er en tv-genre, hvor episoderne typisk varer 20-25 minutter. Serien har
+        faste
+        karakterer, der ofte befinder sig i de samme miljøer, fx en familie, en arbejdsplads eller en gruppe venner.
+        Humoren
+        opstår typisk fra hverdagsproblemer, misforståelser og karakterernes personligheder.</p>
+    <div class="triviabilleder1"><img src="images/friendstrivia.webp" alt="friend">
+        <img src="images/seinfieldtrivia.webp" alt="sein">
+    </div>
+    <h2>Genrens Udvikling</h2>
+    <p>90’erne
+        Klassikere: Friends, Seinfeld
+        Sitcoms fokuserede på venskab, familieliv og hverdagskomedie.
+        00’erne
+        Populære serier: How I Met Your Mother, The Office
+        Mere moderne humor, ofte med dokumentarisk stil (mockumentary) og nye fortællestrukturer.
+        10’erne
+        Hitserier: Brooklyn Nine-Nine, Community
+        Flere eksperimenter med meta-humor, popkulturreferencer og diversitet i karaktererne.
+    </p>
+    <div class="triviabilleder1"><img src="images/brooklyntrivia.webp" alt="friend">
+        <img src="images/communitytrivia.webp" alt="sein">
+    </div>
+    <h2>Fun Facts</h2>
+    <p>
+        Sitcoms påvirker kultur og slang – Mange udtryk fra serier som Friends og How I Met Your Mother er blevet en del
+        af
+        daglig tale.
+
+        Mockumentary-stilen blev populær med The Office – Den måde, karaktererne kigger direkte i kameraet og laver små
+        reaktioner, har siden inspireret mange sitcoms.
+    </p>
+    <div class="triviabilleder1"><img src="images/parkstrivia.webp" alt="friend">
+        <img src="images/theofficetrivia.webp" alt="sein">
+    </div>
+
+    <script>
+        const burger = document.getElementById('burger');
+
+        // Opret container til mobilmenu
+        let mobileMenu = document.createElement('div');
+        mobileMenu.classList.add('mobile-menu');
+        mobileMenu.style.display = 'none';
+        mobileMenu.style.position = 'absolute';
+        mobileMenu.style.top = '60px';
+        mobileMenu.style.left = '0';
+        mobileMenu.style.width = '100%';
+        mobileMenu.style.backgroundColor = '#f9f6f1';
+        mobileMenu.style.flexDirection = 'column';
+        mobileMenu.style.alignItems = 'center';
+        mobileMenu.style.padding = '1rem 0';
+        burger.parentElement.appendChild(mobileMenu);
+
+        // Kopier alle links fra nav-left og nav-right
+        const allLinks = document.querySelectorAll('.nav-left a, .nav-right a');
+        allLinks.forEach(link => {
+            const clone = link.cloneNode(true);
+            clone.style.padding = '0.5rem 0';
+            clone.style.textAlign = 'center';
+            mobileMenu.appendChild(clone);
+        });
+
+        // Toggle mobile-menu på burger click
+        burger.addEventListener('click', () => {
+            mobileMenu.style.display = mobileMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+    </script>
+</body>
+
+</html>

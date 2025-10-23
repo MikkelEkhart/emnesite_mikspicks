@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mik’s Faves</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="miksfaves-page">
+    <header class="header">
+        <nav class="nav-left">
+            <a href="index.html">Forside</a>
+            <a href="anbefaler.html">Anbefaler</a>
+        </nav>
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.webp" alt="Logo">
+            </a>
+        </div>
+        <nav class="nav-right">
+            <a href="sitcomtrivia.html">Sitcom Trivia</a>
+            <a href="mikspicks.html">Miks Faves</a>
+        </nav>
+        <button class="burger" id="burger">☰</button>
+    </header>
+
+    <h1 class="miksfav">MIKS' FAVORITTER</h1>
+    <p class="grønstreg2">Mine topfavoritter – vurderet og rangeret af mig!</p>
+
+    <!-- FAVORIT #1 -->
+    <div class="miksfav-section">
+        <div class="text">
+            <h2 class="nummeret">#1</h2>
+            <h2>The Office</h2>
+            <p>The Office skiller sig ud som den ultimative sitcom, fordi den mestrer en perfekt balance mellem pinlig
+                "cringe-comedy" og ægte hjertevarme.</p>
+        </div>
+        <div class="bedste">
+            <img src="images/office1.webp" alt="The Office">
+        </div>
+    </div>
+    <div class="billed-streg"></div>
+
+    <!-- FAVORIT #2 -->
+    <div class="miksfav-section">
+        <div class="text">
+            <h2 class="nummeret">#2</h2>
+            <h2>How I Met Your Mother</h2>
+            <p>How I Met Your Mother (HIMYM) er en fremragende sitcom, fordi den genopfriskede den traditionelle
+                vennegruppe-sitcom-formel med en unik fortællestruktur og et stærkt følelsesmæssigt anker.</p>
+        </div>
+        <div class="bedste">
+            <img src="images/himym.webp" alt="How I Met Your Mother">
+        </div>
+    </div>
+    <div class="billed-streg"></div>
+
+    <!-- FAVORIT #3 -->
+    <div class="miksfav-section">
+        <div class="text">
+            <h2 class="nummeret">#3</h2>
+            <h2>Friends</h2>
+            <p>Friends er definerende for sitcom-genren og er stadig blandt de bedste, fordi den perfekt indfangede den
+                særlige tid i livet, hvor venner er familie.</p>
+        </div>
+        <div class="bedste">
+            <img src="images/friends.webp" alt="Friends">
+        </div>
+    </div>
+    <div class="billed-streg"></div>
+
+    <!-- FAVORIT #4 -->
+    <div class="miksfav-section">
+        <div class="text">
+            <h2 class="nummeret">#4</h2>
+            <h2>Parks and Recreation</h2>
+            <p>Parks and Recreation er en fremragende sitcom, fordi den skaber komedie gennem ubegrænset optimisme og en
+                af
+                de mest elskelige figurgallerier på tv.</p>
+        </div>
+        <div class="bedste">
+            <img src="images/parks-and-rec-how-to-watch.jpg" alt="Parks and Recreation">
+        </div>
+    </div>
+    <div class="billed-streg"></div>
+
+    <!-- FAVORIT #5 -->
+    <div class="miksfav-section">
+        <div class="text">
+            <h2 class="nummeret">#5</h2>
+            <h2>The Inbetweeners</h2>
+            <p>The Inbetweeners er en sitcom-favorit, fordi den leverer brutalt ærlig og universel komedie om det mest
+                akavede tidspunkt i livet: ungdomsårene.</p>
+        </div>
+        <div class="bedste">
+            <img src="images/inbetweeners.jpg" alt="The Inbetweeners">
+        </div>
+    </div>
+    <div class="billed-streg"></div>
+
+    <script>
+        const burger = document.getElementById('burger');
+
+        let mobileMenu = document.createElement('div');
+        mobileMenu.classList.add('mobile-menu');
+        mobileMenu.style.display = 'none';
+        mobileMenu.style.position = 'absolute';
+        mobileMenu.style.top = '60px';
+        mobileMenu.style.left = '0';
+        mobileMenu.style.width = '100%';
+        mobileMenu.style.backgroundColor = '#f9f6f1';
+        mobileMenu.style.flexDirection = 'column';
+        mobileMenu.style.alignItems = 'center';
+        mobileMenu.style.padding = '1rem 0';
+        burger.parentElement.appendChild(mobileMenu);
+
+        const allLinks = document.querySelectorAll('.nav-left a, .nav-right a');
+        allLinks.forEach(link => {
+            const clone = link.cloneNode(true);
+            clone.style.padding = '0.5rem 0';
+            clone.style.textAlign = 'center';
+            mobileMenu.appendChild(clone);
+        });
+
+        burger.addEventListener('click', () => {
+            mobileMenu.style.display = mobileMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,114 @@
+main {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem;
+}
+.overskriftbillede {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+h1 {
+  justify-content: center;
+  text-align: center;
+  margin-top: 1rem;
+  margin-bottom: -2rem;
+}
+.underoverskrift {
+  margin: 2rem auto 0 auto; /* centrerer tekst horisontalt */
+  padding: 0 1rem; /* giver lidt luft fra siderne */
+  text-align: center;
+  max-width: 600px; /* begrænser bredde på store skærme */
+  box-sizing: border-box;
+}
+
+.triviabilleder1 {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem; /* afstand mellem billeder */
+  flex-wrap: wrap; /* stabel på mobil */
+  margin: 2rem 0;
+}
+
+/* Responsivt design */
+@media (max-width: 700px) {
+  .triviabilleder1 img {
+    width: 100%;
+  }
+}
+
+@media (min-width: 900px) {
+}
+
+/* ========== WEB LAYOUT FOR MIKS FAVES ========== */
+@media (min-width: 900px) {
+  /* Wrapper for hver sitcom-sektion */
+  .miksfav-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+  }
+
+  /* Tekstindhold */
+  .miksfav-section .text {
+    flex: 1;
+    text-align: left;
+  }
+
+  .miksfav-section .text h2 {
+    text-align: left;
+    margin-bottom: 1rem;
+  }
+
+  .miksfav-section .text p {
+    text-align: left;
+    margin: 0;
+  }
+
+  /* Billede */
+  .miksfav-section .bedste {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .miksfav-section .bedste img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 15px;
+  }
+
+  /* Grøn streg under hvert afsnit */
+  .billed-streg {
+    width: 80%;
+    margin: 2rem auto;
+  }
+
+  /* Gør h1 lidt mindre og mere centreret på desktop */
+  .miksfav {
+    font-size: 4rem;
+    margin-top: 2rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .miksfaves-page .billed-streg {
+    width: 100%; /* fylder hele sektionen */
+    max-width: 1050px; /* stopper den fra at blive for bred */
+    height: 4px;
+    margin: 2rem auto 1rem auto;
+    border-radius: 2px;
+  }
+}

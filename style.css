@@ -1,0 +1,480 @@
+/********************************************
+ ***************** RESET ********************
+ ********************************************/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/********************************************
+ ************** GENEREL STYLING *************
+ ********************************************/
+body {
+  background-color: #f9f6f1;
+  font-family: "Poppins", sans-serif;
+}
+.titeloverskrift {
+  margin-top: -6rem;
+  font-size: 7rem;
+}
+h1 {
+  color: #215d38;
+  -webkit-text-stroke: 2px black;
+  text-shadow: 5px 5px black;
+  font-size: 5rem;
+  text-align: center;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/********************************************
+ ***************** HEADER *******************
+ ********************************************/
+.header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9f6f1;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem 1rem;
+  z-index: 999;
+}
+
+/* Logo */
+.logo img {
+  max-width: 100px;
+  height: auto;
+}
+
+.logo a {
+  display: inline-block;
+}
+
+.logo a:hover {
+  opacity: 0.8;
+}
+
+/********************************************
+ *************** NAVIGATION *****************
+ ********************************************/
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  margin: 0 2rem;
+}
+
+.header a {
+  position: relative;
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  padding: 5px 0;
+}
+
+/* Hover-effekt (grøn streg) */
+.header a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #215d38;
+  transition: width 0.3s ease;
+}
+
+.header a:hover::after {
+  width: 100%;
+}
+
+/********************************************
+ *************** BURGERMENU *****************
+ ********************************************/
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #215d38;
+  cursor: pointer;
+  position: absolute;
+  right: 1rem;
+  z-index: 1000;
+}
+
+/********************************************
+ ************** OVERSKRIFTBILLEDE ***********
+ ********************************************/
+.overskriftbillede {
+  display: flex;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border: 4px solid black; /* sort ramme rundt om hele banneret */
+}
+
+.overskriftbillede img {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-right: 4px solid black; /* sort linje mellem billederne */
+}
+
+/* fjern kant på sidste billede */
+.overskriftbillede img:last-child {
+  border-right: none;
+}
+
+/********************************************
+ ***************** MAIN *********************
+ ********************************************/
+main {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/********************************************
+ *************** UNDEROVERSKRIFT ************
+ ********************************************/
+.underoverskrift {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: 1rem auto;
+  padding: 0 1rem;
+}
+
+.underoverskrift p {
+  text-align: center;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/********************************************
+ ************** RESPONSIVE ******************
+ ********************************************/
+@media (max-width: 768px) {
+  /* Header */
+  .header {
+    justify-content: space-between;
+  }
+
+  /* Navigation */
+  .nav-left,
+  .nav-right {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    background-color: #f9f6f1;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    padding: 1rem 0;
+    gap: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Når menuen er aktiv */
+  .nav-left.show,
+  .nav-right.show {
+    display: flex;
+  }
+
+  /* Burger vises kun på mobil */
+  .burger {
+    display: block;
+  }
+
+  /* Mindre logo */
+  .logo img {
+    max-width: 80px;
+  }
+
+  /* Main tilpasning */
+  main {
+    max-width: 90vw;
+  }
+}
+/********************************************
+ ************** sitcom trivia ***************
+ ********************************************/
+.sitcomtrivia {
+  font-size: 4rem;
+}
+
+body.sitcom_trivia .grønstreg {
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 800px;
+  margin: 3rem auto 0;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+body.sitcom_trivia .grønstreg::after {
+  content: "";
+  display: block;
+  width: 450px;
+  height: 4px;
+  background-color: #215d38;
+  margin: 2rem auto 0;
+  border-radius: 2px;
+}
+
+.triviabilleder1 img {
+  width: 48%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* valgfri skygge */
+  transition: transform 0.2s ease;
+}
+
+h2 {
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  color: #215d38;
+  -webkit-text-stroke: black 1px;
+}
+p {
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 800px;
+  margin: 3rem auto 0;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+/********************************************
+ ************** miks fav ********************
+ ********************************************/
+
+.miksfav {
+  font-size: 4rem;
+}
+
+.grønstreg2 {
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 800px;
+  margin: 3rem auto 0;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.grønstreg2::after {
+  content: "";
+  display: block;
+  width: 450px;
+  height: 4px;
+  background-color: #215d38;
+  margin: 2rem auto 0;
+  border-radius: 2px;
+}
+
+.nummeret {
+  color: black;
+  -webkit-text-stroke: none;
+  font-size: 3rem;
+}
+
+.bedste {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.bedste img {
+  width: 80%;
+  max-width: 500px;
+  border-radius: 10px;
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.bedste {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Grøn streg under billedet */
+.billed-streg {
+  width: 450px;
+  height: 4px;
+  background-color: #215d38;
+  margin: 2rem auto 0;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+/* === QUIZ STYLING: ANBEFALER-SIDE === */
+body.anbefaler {
+  background-color: #f9f6f1;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+}
+
+main {
+  max-width: 700px;
+  margin: 120px auto 80px;
+  padding: 0 1rem;
+  text-align: center;
+}
+.anbefaleroverskrift {
+  font-size: 3.5rem;
+  margin-top: -5rem;
+}
+main p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+#startBtn {
+  background: linear-gradient(135deg, #ffcc70, #ffb347);
+  border: none;
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+#startBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+#question-area {
+  display: none;
+  margin-top: 2rem;
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.4s ease;
+}
+
+#question-text {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.answer-btn {
+  display: block;
+  width: 100%;
+  background-color: #fff;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 10px 0;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.25s;
+}
+
+.answer-btn:hover {
+  background-color: #fff5e6;
+  border-color: #ffb347;
+  transform: translateY(-2px);
+}
+
+#results {
+  display: none;
+  margin-top: 2rem;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.4s ease;
+}
+
+#results h2 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+#results ol {
+  list-style: none;
+  padding: 0;
+}
+
+#results li {
+  background: #fff5e6;
+  border: 2px solid #ffcc70;
+  border-radius: 10px;
+  margin: 8px 0;
+  padding: 10px;
+  font-weight: 600;
+}
+
+/* Gør header-tekst fed igen */
+.header a {
+  font-weight: 600;
+}
+
+/* Lidt animation for smooth fade */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Web SitcomTrivia indhold --- */
+body.sitcom_trivia {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+} /* Overskrifter centreret og med luft */
+h1.sitcomtrivia,
+h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+} /* Afsnit med padding og bedre læsbarhed */
+p.grønstreg,
+p {
+  padding: 0 1rem;
+  line-height: 1.6;
+  text-align: justify;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+  color: #333;
+} /* Billeder i flex-box, centreret og responsivt */
+.triviabilleder1 {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.triviabilleder1 img {
+  width: 45%; /* to billeder side om side på mobil */
+  max-width: 200px; /* begrænset størrelse */
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitcom Anbefaler</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="anbefaler">
+    <header class="header">
+        <nav class="nav-left">
+            <a href="index.html">Forside</a>
+            <a href="anbefaler.html">Anbefaler</a>
+        </nav>
+
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.webp" alt="Logo">
+            </a>
+        </div>
+
+        <nav class="nav-right">
+            <a href="sitcomtrivia.html">Sitcom Trivia</a>
+            <a href="mikspicks.html">Miks Faves</a>
+        </nav>
+        <button class="burger" id="burger">☰</button>
+    </header>
+
+    <main>
+        <h1 class="anbefaleroverskrift">Find din perfekte sitcom</h1>
+        <p>Besvar et par sjove spørgsmål, og vi finder den sitcom, der passer bedst til dig!</p>
+
+        <button id="startBtn">Start quiz</button>
+
+        <div id="question-area">
+            <h2 id="question-text">Spørgsmålet kommer her...</h2>
+            <div id="answer-buttons"></div>
+        </div>
+
+        <div id="results"></div>
+    </main>
+
+    <script>
+        /* --- Burger menu --- */
+        const burger = document.getElementById('burger');
+        let mobileMenu = document.createElement('div');
+        mobileMenu.classList.add('mobile-menu');
+        mobileMenu.style.display = 'none';
+        mobileMenu.style.position = 'absolute';
+        mobileMenu.style.top = '60px';
+        mobileMenu.style.left = '0';
+        mobileMenu.style.width = '100%';
+        mobileMenu.style.backgroundColor = '#f9f6f1';
+        mobileMenu.style.flexDirection = 'column';
+        mobileMenu.style.alignItems = 'center';
+        mobileMenu.style.padding = '1rem 0';
+        burger.parentElement.appendChild(mobileMenu);
+
+        const allLinks = document.querySelectorAll('.nav-left a, .nav-right a');
+        allLinks.forEach(link => {
+            const clone = link.cloneNode(true);
+            clone.style.padding = '0.5rem 0';
+            clone.style.textAlign = 'center';
+            mobileMenu.appendChild(clone);
+        });
+
+        burger.addEventListener('click', () => {
+            mobileMenu.style.display = mobileMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+    </script>
+
+
+    <script>
+        const questions = [
+            {
+                text: "Hvilke mennesker kan du bedst lide at være sammen med?",
+                answers: [
+                    { text: "Mine gamle venner", keywords: ["venskab", "nostalgi"] },
+                    { text: "Mine kollegaer", keywords: ["arbejdsplads", "akavet"] },
+                    { text: "Min familie", keywords: ["familie", "relationer"] },
+                    { text: "Mine studiekammerater", keywords: ["studieliv", "fest"] },
+                ],
+            },
+            {
+                text: "Hvilken slags humor kan du bedst lide?",
+                answers: [
+                    { text: "Kloge og popkulturelle jokes", keywords: ["nørdet", "popkultur"] },
+                    { text: "Akavet observationshumor", keywords: ["akavet", "hverdagskomik"] },
+                    { text: "Hurtig og sjov dialog", keywords: ["vittig", "teamwork"] },
+                    { text: "Kaoshumor", keywords: ["kaos", "sport"] },
+                ],
+            },
+            {
+                text: "Hvilket miljø lyder fedest?",
+                answers: [
+                    { text: "En hyggelig lejlighed i byen", keywords: ["byliv", "dating"] },
+                    { text: "Et fjollet kontor", keywords: ["arbejdsplads", "mockumentary"] },
+                    { text: "En gruppe skæve eksistenser på studiet", keywords: ["studieliv", "skæv humor"] },
+                    { text: "Et sjovt familiehjem", keywords: ["familie", "hjertevarmt"] },
+                ],
+            },
+            {
+                text: "Hvilken slags karakter kan du bedst relatere til?",
+                answers: [
+                    { text: "Den håbløse romantiker", keywords: ["kærlighed", "dating"] },
+                    { text: "Den sarkastiske", keywords: ["sarkasme", "hverdagskomik"] },
+                    { text: "Den loyale ven", keywords: ["venskab", "optimisme"] },
+                    { text: "Den ambitiøse", keywords: ["optimisme", "arbejdsplads"] },
+                ],
+            },
+            {
+                text: "Hvilken energi vil du helst have fra din serie?",
+                answers: [
+                    { text: "Feel-good", keywords: ["hjertevarmt", "relationer"] },
+                    { text: "Action", keywords: ["actionkomedie", "teamwork"] },
+                    { text: "Festlig stemning", keywords: ["fest", "sport"] },
+                    { text: "Sarkastisk humor", keywords: ["sarkasme", "klassisk"] },
+                ],
+            },
+        ];
+
+        const tvShows = [
+            { name: "Modern Family", keywords: ["familie", "relationer", "mangfoldighed", "hjertevarmt"] },
+            { name: "Venner (Friends)", keywords: ["venskab", "dating", "byliv", "nostalgi"] },
+            { name: "The Big Bang Theory", keywords: ["nørdet", "videnskab", "popkultur", "venskab"] },
+            { name: "How I Met Your Mother", keywords: ["kærlighed", "venskab", "dating", "fortælling"] },
+            { name: "The Office", keywords: ["arbejdsplads", "akavet", "mockumentary", "humor"] },
+            { name: "Brooklyn Nine-Nine", keywords: ["politi", "teamwork", "vittig", "actionkomedie"] },
+            { name: "Community", keywords: ["studieliv", "skæv humor", "meta", "teamwork"] },
+            { name: "Seinfeld", keywords: ["hverdagskomik", "sarkasme", "klassisk", "akavet"] },
+            { name: "Parks and Recreation", keywords: ["arbejdsplads", "optimisme", "mockumentary", "venskab"] },
+            { name: "Blue Mountain State", keywords: ["studieliv", "fest", "sport", "kaos"] },
+        ];
+
+        let currentQuestion = 0;
+        let userKeywords = [];
+
+        const startBtn = document.getElementById("startBtn");
+        const questionArea = document.getElementById("question-area");
+        const questionText = document.getElementById("question-text");
+        const answerButtons = document.getElementById("answer-buttons");
+        const resultsDiv = document.getElementById("results");
+
+        startBtn.addEventListener("click", startQuiz);
+
+        function startQuiz() {
+            startBtn.style.display = "none";
+            questionArea.style.display = "block";
+            resultsDiv.style.display = "none";
+            currentQuestion = 0;
+            userKeywords = [];
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            questionText.textContent = question.text;
+            answerButtons.innerHTML = "";
+
+            question.answers.forEach((answer) => {
+                const button = document.createElement("button");
+                button.textContent = answer.text;
+                button.classList.add("answer-btn");
+                button.addEventListener("click", () => handleAnswer(answer.keywords));
+                answerButtons.appendChild(button);
+            });
+        }
+
+        function handleAnswer(keywords) {
+            userKeywords.push(...keywords);
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults(calculateResults());
+            }
+        }
+
+        function calculateResults() {
+            const scores = tvShows.map((show) => {
+                const matchCount = show.keywords.filter((kw) => userKeywords.includes(kw)).length;
+                return { name: show.name, score: matchCount };
+            });
+
+            scores.sort((a, b) => b.score - a.score);
+            return scores.slice(0, 3);
+        }
+
+        function showResults(recommendations) {
+            questionArea.style.display = "none";
+            resultsDiv.style.display = "block";
+
+            if (recommendations[0].score === 0) {
+                resultsDiv.innerHTML = "<p>Ingen gode matches fundet. Prøv igen?</p>";
+                startBtn.style.display = "block";
+                startBtn.textContent = "Start forfra";
+                return;
+            }
+
+            resultsDiv.innerHTML = `
+        <h2>Dine bedste sitcom-anbefalinger:</h2>
+        <ol>
+          ${recommendations.map((r) => `<li>${r.name}</li>`).join("")}
+        </ol>
+      `;
+
+            startBtn.style.display = "block";
+            startBtn.textContent = "Start forfra";
+        }
+    </script>
+</body>
+
+</html>

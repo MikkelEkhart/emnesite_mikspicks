@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miks Picks</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="icon" type="image/png" href="logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav-left">
+            <a href="index.html">Forside</a>
+            <a href="anbefaler.html">Anbefaler</a>
+        </nav>
+
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo.webp" alt="Logo">
+            </a>
+        </div>
+
+
+        <nav class="nav-right">
+            <a href="sitcomtrivia.html">Sitcom Trivia</a>
+            <a href="mikspicks.html">Miks Faves</a>
+        </nav>
+        <button class="burger" id="burger">☰</button>
+    </header>
+
+
+    <div class="overskriftbillede">
+        <img src="./images/himym.webp" alt="himym">
+        <img src="./images/office1.webp" alt="">
+        <img src="./images/friends.webp" alt="">
+    </div>
+    <main>
+
+        <h1 class="titeloverskrift">MIKS PICKS</h1>
+        <div class="underoverskrift">
+            <p>Velkomment til Miks Picks! På denne side kan du dykke ned i sitcom-universet, finde interessant
+                information, og muligvis
+                finde din næste ynglingsserie. Gå gerne på opdagede på hjemmeside - og hvis du er i tvivl om hvad din
+                næste serie skal
+                være, kan du forsøge at bruge min sitcom-anbefaler.
+            </p>
+
+        </div>
+    </main>
+    <script>
+        const burger = document.getElementById('burger');
+
+        // Opret container til mobilmenu
+        let mobileMenu = document.createElement('div');
+        mobileMenu.classList.add('mobile-menu');
+        mobileMenu.style.display = 'none';
+        mobileMenu.style.position = 'absolute';
+        mobileMenu.style.top = '60px';
+        mobileMenu.style.left = '0';
+        mobileMenu.style.width = '100%';
+        mobileMenu.style.backgroundColor = '#f9f6f1';
+        mobileMenu.style.flexDirection = 'column';
+        mobileMenu.style.alignItems = 'center';
+        mobileMenu.style.padding = '1rem 0';
+        burger.parentElement.appendChild(mobileMenu);
+
+        // Kopier alle links fra nav-left og nav-right
+        const allLinks = document.querySelectorAll('.nav-left a, .nav-right a');
+        allLinks.forEach(link => {
+            const clone = link.cloneNode(true);
+            clone.style.padding = '0.5rem 0';
+            clone.style.textAlign = 'center';
+            mobileMenu.appendChild(clone);
+        });
+
+        // Toggle mobile-menu på burger click
+        burger.addEventListener('click', () => {
+            mobileMenu.style.display = mobileMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+    </script>
+</body>
+
+</html>
